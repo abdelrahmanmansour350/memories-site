@@ -1,55 +1,60 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8dce7"><title>Salsabil’s Little World</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#450c22"><title>Salsabil’s Little World</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#fff8fa,#f8e1ea 55%,#fdf3ee) fixed;color:#573b48;font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:1.08rem;line-height:2}
-.wrap{max-width:760px;margin:auto;padding:20px}.hero{text-align:center;padding:48px 8px 24px}
-h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#9d4267;text-align:center;line-height:1.3}
-h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:0 0 10px}h2{font-size:clamp(1.5rem,6vw,2rem);margin:0 0 18px}
-h2::after{content:"";display:block;width:48px;height:2px;background:#d99ab3;margin:10px auto 0}.sub{color:#85586a;margin:0}
-.card{background:#ffffffd9;border:1px solid #f1d2df;border-radius:26px;padding:28px 22px;margin:24px 0;box-shadow:0 14px 40px #8d526014}.center{text-align:center}
-.cover{display:block;width:100%;height:auto;border-radius:18px}
-input{font-family:inherit;padding:13px;border:1px solid #d99ab3;border-radius:28px;width:min(100%,280px);font-size:1rem;text-align:center;background:#fff}
-button,.song{font-family:inherit;display:inline-block;background:#a94f72;color:#fff;border:0;border-radius:28px;padding:11px 28px;text-decoration:none;font-size:1rem;font-weight:700;cursor:pointer}
-#site{display:none}#site.open{display:block;animation:in .8s ease}@keyframes in{from{opacity:0;transform:translateY(16px)}}
-.error{display:block;min-height:1.5em;color:#b42350}.date{text-align:center;font-weight:700;font-size:1.7rem;color:#a94f72;margin:0}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery button{padding:0;border-radius:16px;overflow:hidden;background:none;aspect-ratio:3/4}.gallery button:first-child{grid-column:1/-1;aspect-ratio:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#2e0717}body{margin:0;min-height:100vh;background:linear-gradient(165deg,#5a0f2c,#450c22 45%,#2e0717);color:#fff3ee;font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:1.1rem;line-height:2.1;overflow-x:hidden}
+.wrap{max-width:860px;margin:auto;padding:0 24px}.hero{text-align:center;padding:80px 0 48px}
+h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic;text-align:center;line-height:1.25}
+h1{font-size:clamp(2.6rem,11vw,5rem);margin:0 0 16px;color:#fff3ee}h2{font-size:clamp(1.8rem,7vw,2.8rem);margin:0 0 28px;color:#f3c6ae}
+.sub{color:#e6c3cc;margin:0}.center{text-align:center}
+.card{padding:64px 0;border-top:1px solid #7a3049}
+.cover{display:block;width:100%;height:auto;padding:10px;border:1px solid #c98f7e}
+input{font-family:inherit;padding:14px;border:0;border-bottom:1px solid #e8b9a0;width:min(100%,280px);font-size:1.1rem;text-align:center;background:transparent;color:#fff3ee}
+button,.song{font-family:inherit;display:inline-block;background:#e8b9a0;color:#450c22;border:0;padding:13px 34px;text-decoration:none;font-size:1.05rem;font-weight:700;cursor:pointer}
+#site{display:none}#site.open{display:block;animation:in 1.2s ease}@keyframes in{from{opacity:0;transform:translateY(24px)}}
+.error{display:block;min-height:1.6em;color:#f08aa8}.date{text-align:center;font-family:"Bodoni Moda",Georgia,serif;font-size:2.4rem;color:#ffa9c2;margin:0 0 20px}
+.count{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(4rem,22vw,8rem);line-height:1.1;color:#f3c6ae}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery button{padding:0;background:none;aspect-ratio:3/4;overflow:hidden}.gallery button:first-child{grid-column:1/-1;aspect-ratio:4/3}
 .gallery img{display:block;width:100%;height:100%;object-fit:cover}
-dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog::backdrop{background:#2b151fe8}dialog img{display:block;max-width:94vw;max-height:88vh;border-radius:14px}
-.promise{text-align:center;padding:9px 0;border-bottom:1px solid #f4e0e8}.promise:last-child{border:0}footer{text-align:center;color:#85586a;padding:25px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog::backdrop{background:#22040ff2}dialog img{display:block;max-width:94vw;max-height:88vh}
+.promise{text-align:center;padding:14px 0;border-bottom:1px solid #7a3049}.promise:last-child{border:0}
+#secret{display:none;margin-top:32px;padding:32px 20px;border:1px solid #c98f7e;font-size:1.3rem}#secret.open{display:block;animation:in 1s ease}
+.heart{position:fixed;bottom:-30px;color:#ffa9c2;pointer-events:none;animation:up linear forwards;z-index:9}@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{text-align:center;color:#d6a9b5;padding:32px;border-top:1px solid #7a3049}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.heart{display:none}}
+.gallery{display:block}figure{margin:0 auto 56px;max-width:520px}figure:last-child{margin-bottom:0}.gallery figure button,.gallery figure button:first-child{display:block;width:100%;aspect-ratio:auto;padding:10px;border:1px solid #c98f7e;background:none}.gallery img{height:auto}figcaption{text-align:center;font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:1.6rem;color:#f3c6ae;margin-top:14px}
 </style></head><body><div class="wrap">
 <section id="gate" class="hero"><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
-<div class="card center"><h2 dir="ltr">Enter the Password</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
-<p><button onclick="unlock()">افتحي عالمك ♡</button></p><small id="error" class="error"></small></div></section>
-<main id="site">
-<header class="hero"><h1 dir="ltr">To Salsabil ❤️</h1><p class="sub">كل ذكرى هنا ليها حكاية… وكل كلمة جاية من القلب.</p></header>
-<section class="card"><img class="cover" src="assets/cover.jpeg" alt="صورتنا"><p class="center">صورتنا وذكرياتنا 💞</p></section>
-<section class="card"><h2 dir="ltr">Our Memories</h2><div class="gallery">
-<button type="button" aria-label="كبّري الصورة"><img src="assets/memory1.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory2.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory3.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory4.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory5.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button>
-</div></section>
-<section class="card"><h2 dir="ltr">What You Mean to Me</h2><p>أنا عمري ما كنت متخيل إن حد يقدر يغيّر حياتي بالشكل ده، بس وجودك خلاني أفهم يعني إيه أمان ويعني إيه حب حقيقي. إنتِ اللي غيّرتي نظرتي لكل حاجة في الدنيا، وخلّيتي كل حاجة ليها طعم ولون. معاكي بكون إنسان تاني، أقوى وأهدى وأسعد. إنتِ أجمل نعمة ربنا رزقني بيها، وكل مرة ببصلك بحس إني ماسك الدنيا كلها في إيديا.</p><p>أنا نفسي تفضلي جنبي، ونفضل سند وراحة لبعض. بحبك حب كبير بيزيد كل يوم عن اليوم اللي قبله، بحبك لأنك إنتِ ومفيش زيك في الكون كله.</p></section>
-<section class="card"><h2 dir="ltr">Promises from My Heart ❤️</h2>
-<div class="promise">هفضل دايمًا بحبك.</div><div class="promise">هفضل دايمًا بخاف عليكي وبتمنى أشوفك بخير.</div><div class="promise">هفضل دايمًا بدعيلك في كل صلاة وفي كل وقت.</div><div class="promise">هفضل دايمًا عايز أشوفك ناجحة ومبسوطة ومرتاحة.</div><div class="promise">هفضل دايمًا بتمنالك كل خير من قلبي.</div><div class="promise">هتفضلي من أجمل الحاجات اللي حصلتلي في حياتي.</div><div class="promise">وهحاول دايمًا أكون سبب في سعادتك وسند ليكي.</div></section>
-<section class="card"><h2 dir="ltr">Where Our Story Began</h2><p class="date" dir="ltr">23 / 5 / 2026</p><p>مش هنسي أبدًا أول يوم بدأت أكلمك فيه. مكنتش أعرف وقتها إني هحبك أوي كده، ولا كنت أتخيل إنك هتبقي بالقدر ده من الأهمية في حياتي. بقيتي جزء من تفاصيل أيامي، وكل ذكرى معاكي ليها مكان خاص في قلبي.</p></section>
-<section class="card"><h2 dir="ltr">My Greatest Blessing</h2><p>إنتِ مش حبيبتي وبس، إنتِ هدية وعوض من ربنا. جيتي في وقت كنت محتاج فيه وجود حد يضيف لحياتي فرحة وطمأنينة. بشكر ربنا إنه جمعني بيكي، وبتمنى أقدر أسعدك وأكون سند ليكي، ونفضل دايمًا نختار بعض بالحب والاحترام.</p></section>
-<section class="card"><h2 dir="ltr">A Prayer from My Heart</h2><p>ربنا يخليكي ليا وما يحرمنيش من وجودك في حياتي. ربنا يعلم أنا بحبك قد إيه، وبتمنى تفضلي دايمًا بخير وفرحانة. إنتِ غالية عندي، وربنا يقدرني أكون سبب في سعادتك ❤️</p></section>
-<section class="card center"><h2 dir="ltr">Our Song 🎶</h2><p>كل وعد وعدتهولك — وائل جسار</p><a class="song" href="https://youtu.be/y70feYy4MU0?si=GeM0SmjL91jldy6z" target="_blank" rel="noopener">اسمعي أغنيتنا ♡</a><p><small>الأغنية هتفتح على يوتيوب.</small></p></section>
-<section class="card center"><h2 dir="ltr">One Last Letter 💌</h2><p>يا سلسبيل، الموقع ده جزء صغير من مشاعر كبيرة. كل صورة وكل كلمة هنا اخترتها عشان أقولك إنك غالية عندي، وإن كل ذكرى بينا ليها مكان في قلبي. ربنا يكتب لنا الخير ويجعل اللي جاي أجمل.</p><strong>من عبدالرحمن إلى سلسبيل، بكل الحب ❤️</strong></section>
-<footer>اتعملت بكل الحب والذكريات 💗</footer></main></div>
+<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
+<p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
+<main id="site"></main></div>
 <dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
 const $=id=>document.getElementById(id);
-function unlock(){
-  const v=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').split(/[\/\-.]/).map(Number).join('/');
-  if(v==='23/5/2026'){$('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);}
-  else $('error').textContent='التاريخ مش صحيح، جربي تاني.';
+function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*26+'px';h.style.animationDuration=3+Math.random()*4+'s';h.style.animationDelay=Math.random()*2+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10000);}}
+const box=$('box');box.onclick=()=>box.close();
+let busy=false,file;
+async function unlock(){
+  if(busy)return;busy=true;$('error').textContent='لحظة… مفاجأتك بتتفتح 💗';
+  const pass=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').split(/[\/\-.]/).map(Number).join('/');
+  try{
+    if(!file){const r=await fetch('data.enc');if(!r.ok)throw new Error('load');file=new Uint8Array(await r.arrayBuffer());}
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:file.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(16,28)},key,file.slice(28));
+    $('site').innerHTML=new TextDecoder().decode(out);open_();
+  }catch(e){$('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';}
+  busy=false;
+}
+function open_(){
+  $('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);hearts(30);
+  const t=new Date();$('days').textContent=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(2026,4,23))/864e5));
+  $('gift').onclick=()=>{$('secret').classList.add('open');hearts(45);};
+  document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{box.querySelector('img').src=b.querySelector('img').src;box.showModal();});
+  $('song').play().catch(()=>{});
 }
 $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
-const box=$('box');
-document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{box.querySelector('img').src=b.querySelector('img').src;box.showModal();});
-box.onclick=()=>box.close();
 </script></body></html>
