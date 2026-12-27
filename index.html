@@ -37,24 +37,47 @@ const $=id=>document.getElementById(id);
 function hearts(n){for(let i=0;i<n;i++){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*95+'vw';h.style.fontSize=14+Math.random()*26+'px';h.style.animationDuration=3+Math.random()*4+'s';h.style.animationDelay=Math.random()*2+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10000);}}
 const box=$('box');box.onclick=()=>box.close();
 let busy=false,file;
+async function load(url,show){
+  const r=await fetch(url);if(!r.ok)throw new Error('load');
+  const total=+r.headers.get('content-length'),rd=r.body.getReader(),parts=[];let got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(show&&total)show(Math.min(99,Math.round(got/total*100)));}
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+async function dec(buf,pass){
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:buf.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(16,28)},key,buf.slice(28));
+}
+let pct=0,waiting=false;
+const status=()=>{if(waiting)$('error').textContent='لحظة… مفاجأتك بتتفتح 💗 '+(pct?pct+'%':'');};
+const fetchData=()=>load('data.enc',p=>{pct=p;status();});
+let early=fetchData();early.catch(()=>{});
 async function unlock(){
-  if(busy)return;busy=true;$('error').textContent='لحظة… مفاجأتك بتتفتح 💗';
+  if(busy)return;busy=true;waiting=true;status();
   const pass=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').split(/[\/\-.]/).map(Number).join('/');
   try{
-    if(!file){const r=await fetch('data.enc');if(!r.ok)throw new Error('load');file=new Uint8Array(await r.arrayBuffer());}
-    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
-    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:file.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
-    const out=await crypto.subtle.decrypt({name:'AES-GCM',iv:file.slice(16,28)},key,file.slice(28));
-    $('site').innerHTML=new TextDecoder().decode(out);open_();
-  }catch(e){$('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';}
+    if(!file)file=await early;
+    const out=await dec(file,pass);waiting=false;
+    $('site').innerHTML=new TextDecoder().decode(out);open_();song(pass);
+  }catch(e){
+    waiting=false;if(!file){early=fetchData();early.catch(()=>{});}
+    $('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';
+  }
   busy=false;
+}
+async function song(pass){
+  const note=document.createElement('p');$('song').before(note);note.textContent='الأغنية بتتحمل… 🎶';
+  try{
+    const out=await dec(await load('song.enc',p=>note.textContent='الأغنية بتتحمل… '+p+'%'),pass);
+    $('song').src=URL.createObjectURL(new Blob([out],{type:'audio/mpeg'}));
+    note.textContent='';$('song').play().catch(()=>{note.textContent='دوسي play عشان تسمعي أغنيتنا ♡';});
+  }catch(e){note.textContent='الأغنية متحملتش، اعملي refresh وجربي تاني.';}
 }
 function open_(){
   $('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);hearts(30);
   const t=new Date();$('days').textContent=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(2026,4,23))/864e5));
   $('gift').onclick=()=>{$('secret').classList.add('open');hearts(45);};
   document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{box.querySelector('img').src=b.querySelector('img').src;box.showModal();});
-  $('song').play().catch(()=>{});
 }
 $('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 </script></body></html>
