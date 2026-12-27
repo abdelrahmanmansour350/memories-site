@@ -2,37 +2,54 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f8dce7"><title>Salabil world</title>
+<meta name="theme-color" content="#f8dce7"><title>Salsabil’s Little World</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff7fa,#f8e1eb);color:#573b48;font-family:Tahoma,Arial,sans-serif;line-height:1.9}
-.wrap{max-width:850px;margin:auto;padding:20px}.hero{text-align:center;padding:35px 12px 20px}
-h1{font-size:clamp(2rem,7vw,3.2rem);margin:0;color:#a94f72}.sub{color:#8d6474}
-.card{background:#ffffffdf;border:1px solid #f1d2df;border-radius:22px;padding:22px;margin:18px 0;box-shadow:0 12px 35px #8d526012}
-h2{color:#a94f72;margin-top:0}.center{text-align:center}.cover{width:100%;max-height:520px;object-fit:cover;border-radius:16px}
-input{padding:13px;border:1px solid #e5b8ca;border-radius:12px;width:min(100%,280px);font-size:1rem;text-align:center}
-button,.song{display:inline-block;background:#b85c7d;color:white;border:0;border-radius:28px;padding:12px 22px;text-decoration:none;font-size:1rem;cursor:pointer}
-#site{display:none}.error{color:#b42350}.date{font-weight:bold;color:#a94f72}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}.gallery img{width:100%;height:210px;object-fit:cover;border-radius:14px}
-.promise{padding:7px 0;border-bottom:1px solid #f4e0e8}footer{text-align:center;color:#9c7887;padding:25px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#fff8fa,#f8e1ea 55%,#fdf3ee) fixed;color:#573b48;font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:1.08rem;line-height:2}
+.wrap{max-width:760px;margin:auto;padding:20px}.hero{text-align:center;padding:48px 8px 24px}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;color:#9d4267;text-align:center;line-height:1.3}
+h1{font-size:clamp(2.2rem,9vw,3.6rem);margin:0 0 10px}h2{font-size:clamp(1.5rem,6vw,2rem);margin:0 0 18px}
+h2::after{content:"";display:block;width:48px;height:2px;background:#d99ab3;margin:10px auto 0}.sub{color:#85586a;margin:0}
+.card{background:#ffffffd9;border:1px solid #f1d2df;border-radius:26px;padding:28px 22px;margin:24px 0;box-shadow:0 14px 40px #8d526014}.center{text-align:center}
+.cover{display:block;width:100%;height:auto;border-radius:18px}
+input{font-family:inherit;padding:13px;border:1px solid #d99ab3;border-radius:28px;width:min(100%,280px);font-size:1rem;text-align:center;background:#fff}
+button,.song{font-family:inherit;display:inline-block;background:#a94f72;color:#fff;border:0;border-radius:28px;padding:11px 28px;text-decoration:none;font-size:1rem;font-weight:700;cursor:pointer}
+#site{display:none}#site.open{display:block;animation:in .8s ease}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.error{display:block;min-height:1.5em;color:#b42350}.date{text-align:center;font-weight:700;font-size:1.7rem;color:#a94f72;margin:0}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery button{padding:0;border-radius:16px;overflow:hidden;background:none;aspect-ratio:3/4}.gallery button:first-child{grid-column:1/-1;aspect-ratio:1}
+.gallery img{display:block;width:100%;height:100%;object-fit:cover}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog::backdrop{background:#2b151fe8}dialog img{display:block;max-width:94vw;max-height:88vh;border-radius:14px}
+.promise{text-align:center;padding:9px 0;border-bottom:1px solid #f4e0e8}.promise:last-child{border:0}footer{text-align:center;color:#85586a;padding:25px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="wrap">
-<section id="gate" class="hero"><h1>Salabil world 💗</h1><p class="sub">A small space where we gathered memories and words from the heart..</p>
-<div class="card center"><h2>password</h2><p>اOur Distinctive History</p><input id="pass" type="password" placeholder="Day/Month/Year" autocomplete="off">
-<p><button onclick="unlock()">Open up your world ♡</button></p><small id="error" class="error"></small></div></section>
+<section id="gate" class="hero"><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
+<div class="card center"><h2 dir="ltr">Enter the Password</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
+<p><button onclick="unlock()">افتحي عالمك ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site">
-<header class="hero"><h1>to 7ayaty ❤️</h1><p class="sub">كل ذكرى هنا ليها حكاية… وكل كلمة جاية من القلب.</p></header>
-<section class="card"><img class="cover" src="assets/cover.jpeg" alt="Our image"><p class="center">Our photos and memories 💞</p></section>
-<section class="card"><h2>Our Memories</h2><div class="gallery">
-<img src="assets/memory1.jpeg" alt="ذكرى من ذكرياتنا"><img src="assets/memory2.jpeg" alt="ذكرى من ذكرياتنا"><img src="assets/memory3.jpeg" alt="ذكرى من ذكرياتنا"><img src="assets/memory4.jpeg" alt="ذكرى من ذكرياتنا"><img src="assets/memory5.jpeg" alt="ذكرى من ذكرياتنا">
+<header class="hero"><h1 dir="ltr">To Salsabil ❤️</h1><p class="sub">كل ذكرى هنا ليها حكاية… وكل كلمة جاية من القلب.</p></header>
+<section class="card"><img class="cover" src="assets/cover.jpeg" alt="صورتنا"><p class="center">صورتنا وذكرياتنا 💞</p></section>
+<section class="card"><h2 dir="ltr">Our Memories</h2><div class="gallery">
+<button type="button" aria-label="كبّري الصورة"><img src="assets/memory1.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory2.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory3.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory4.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button><button type="button" aria-label="كبّري الصورة"><img src="assets/memory5.jpeg" alt="ذكرى من ذكرياتنا" loading="lazy"></button>
 </div></section>
-<section class="card"><h2>What are you to me?</h2><p>أنا عمري ما كنت متخيل إن حد يقدر يغيّر حياتي بالشكل ده، بس وجودك خلاني أفهم يعني إيه أمان ويعني إيه حب حقيقي. إنتِ اللي غيّرتي نظرتي لكل حاجة في الدنيا، وخلّيتي كل حاجة ليها طعم ولون. معاكي بكون إنسان تاني، أقوى وأهدى وأسعد. إنتِ أجمل نعمة ربنا رزقني بيها، وكل مرة ببصلك بحس إني ماسك الدنيا كلها في إيديا.</p><p>أنا نفسي تفضلي جنبي، ونفضل سند وراحة لبعض. بحبك حب كبير بيزيد كل يوم عن اليوم اللي قبله، بحبك لأنك إنتِ ومفيش زيك في الكون كله.</p></section>
-<section class="card"><h2>Promises from my heart ❤️</h2>
+<section class="card"><h2 dir="ltr">What You Mean to Me</h2><p>أنا عمري ما كنت متخيل إن حد يقدر يغيّر حياتي بالشكل ده، بس وجودك خلاني أفهم يعني إيه أمان ويعني إيه حب حقيقي. إنتِ اللي غيّرتي نظرتي لكل حاجة في الدنيا، وخلّيتي كل حاجة ليها طعم ولون. معاكي بكون إنسان تاني، أقوى وأهدى وأسعد. إنتِ أجمل نعمة ربنا رزقني بيها، وكل مرة ببصلك بحس إني ماسك الدنيا كلها في إيديا.</p><p>أنا نفسي تفضلي جنبي، ونفضل سند وراحة لبعض. بحبك حب كبير بيزيد كل يوم عن اليوم اللي قبله، بحبك لأنك إنتِ ومفيش زيك في الكون كله.</p></section>
+<section class="card"><h2 dir="ltr">Promises from My Heart ❤️</h2>
 <div class="promise">هفضل دايمًا بحبك.</div><div class="promise">هفضل دايمًا بخاف عليكي وبتمنى أشوفك بخير.</div><div class="promise">هفضل دايمًا بدعيلك في كل صلاة وفي كل وقت.</div><div class="promise">هفضل دايمًا عايز أشوفك ناجحة ومبسوطة ومرتاحة.</div><div class="promise">هفضل دايمًا بتمنالك كل خير من قلبي.</div><div class="promise">هتفضلي من أجمل الحاجات اللي حصلتلي في حياتي.</div><div class="promise">وهحاول دايمًا أكون سبب في سعادتك وسند ليكي.</div></section>
-<section class="card"><h2>The beginning of our story</h2><p class="date">23 / 5 / 2026</p><p>مش هنسي أبدًا أول يوم بدأت أكلمك فيه. مكنتش أعرف وقتها إني هحبك أوي كده، ولا كنت أتخيل إنك هتبقي بالقدر ده من الأهمية في حياتي. بقيتي جزء من تفاصيل أيامي، وكل ذكرى معاكي ليها مكان خاص في قلبي.</p></section>
-<section class="card"><h2>The most beautiful blessing</h2><p>إنتِ مش حبيبتي وبس، إنتِ هدية وعوض من ربنا. جيتي في وقت كنت محتاج فيه وجود حد يضيف لحياتي فرحة وطمأنينة. بشكر ربنا إنه جمعني بيكي، وبتمنى أقدر أسعدك وأكون سند ليكي، ونفضل دايمًا نختار بعض بالحب والاحترام.</p></section>
-<section class="card"><h2>A prayer from my heart</h2><p>ربنا يخليكي ليا وما يحرمنيش من وجودك في حياتي. ربنا يعلم أنا بحبك قد إيه، وبتمنى تفضلي دايمًا بخير وفرحانة. إنتِ غالية عندي، وربنا يقدرني أكون سبب في سعادتك ❤️</p></section>
-<section class="card center"><h2>Our Song🎶</h2><p>كل وعد وعدتهولك — وائل جسار</p><a class="song" href="https://youtu.be/y70feYy4MU0?si=GeM0SmjL91jldy6z" target="_blank" rel="noopener">اسمعي أغنيتنا ♡</a><p><small>ا</small></p></section>
-<section class="card center"><h2>A Final Message💌</h2><p> و اوعدك وعد ياحبي الاول والاخير في حبي لك وفي وجودي لك وفي كل شي مني لك وعدتك في حبي وفي عشقي وفي كل شي لك احبك وكان الحب وعد واحبك وكان العشق وعد واحبك وكان الموت فيك وعد اهواك واحبك واعشقك واموت فيك واموت بك واتمناك ي امنياتي كلها ي نصيبي في الدنيا والاخره احبك ي دنيتي انت وياكوني ويا كل شي لي ياجمل من على الارض كلها وعلى الكون كله ياحسن الجمال يافريد الزين كله يصاحب العيون الجميله وصاحب القلب الطيب وطاهر وصاحب العمر المزيون وصاحب الروح الجميله ي جمال الدنيا كلها خذيت الزين باكمله كله وخذيت الجمال في الاخلاق وطبع والاسلوب وكل مافي الدنيا كلها احبك ي وعدي واحبك ي نصيبي واحبك ي جميل الدنيا كلها اموت فيك واموت في وجهك وعيونك وروحك وكل شي فيك احبك ي زين الدنيا كلها وياصاحب الحب الاول والاخير عجزت اوصفك ولو بكلامي احبككك ❣️.</p><strong>From your sweetheart, Aboudi, to the person he holds most dear. ❤️</strong></section>
+<section class="card"><h2 dir="ltr">Where Our Story Began</h2><p class="date" dir="ltr">23 / 5 / 2026</p><p>مش هنسي أبدًا أول يوم بدأت أكلمك فيه. مكنتش أعرف وقتها إني هحبك أوي كده، ولا كنت أتخيل إنك هتبقي بالقدر ده من الأهمية في حياتي. بقيتي جزء من تفاصيل أيامي، وكل ذكرى معاكي ليها مكان خاص في قلبي.</p></section>
+<section class="card"><h2 dir="ltr">My Greatest Blessing</h2><p>إنتِ مش حبيبتي وبس، إنتِ هدية وعوض من ربنا. جيتي في وقت كنت محتاج فيه وجود حد يضيف لحياتي فرحة وطمأنينة. بشكر ربنا إنه جمعني بيكي، وبتمنى أقدر أسعدك وأكون سند ليكي، ونفضل دايمًا نختار بعض بالحب والاحترام.</p></section>
+<section class="card"><h2 dir="ltr">A Prayer from My Heart</h2><p>ربنا يخليكي ليا وما يحرمنيش من وجودك في حياتي. ربنا يعلم أنا بحبك قد إيه، وبتمنى تفضلي دايمًا بخير وفرحانة. إنتِ غالية عندي، وربنا يقدرني أكون سبب في سعادتك ❤️</p></section>
+<section class="card center"><h2 dir="ltr">Our Song 🎶</h2><p>كل وعد وعدتهولك — وائل جسار</p><a class="song" href="https://youtu.be/y70feYy4MU0?si=GeM0SmjL91jldy6z" target="_blank" rel="noopener">اسمعي أغنيتنا ♡</a><p><small>الأغنية هتفتح على يوتيوب.</small></p></section>
+<section class="card center"><h2 dir="ltr">One Last Letter 💌</h2><p>يا سلسبيل، الموقع ده جزء صغير من مشاعر كبيرة. كل صورة وكل كلمة هنا اخترتها عشان أقولك إنك غالية عندي، وإن كل ذكرى بينا ليها مكان في قلبي. ربنا يكتب لنا الخير ويجعل اللي جاي أجمل.</p><strong>من عبدالرحمن إلى سلسبيل، بكل الحب ❤️</strong></section>
 <footer>اتعملت بكل الحب والذكريات 💗</footer></main></div>
+<dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
-function unlock(){const v=document.getElementById('pass').value.trim();if(v==='23/5/2026'||v==='23-5-2026'){document.getElementById('gate').style.display='none';document.getElementById('site').style.display='block';}else{document.getElementById('error').textContent='التاريخ مش صحيح، جربي تاني.';}}
-document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+const $=id=>document.getElementById(id);
+function unlock(){
+  const v=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').split(/[\/\-.]/).map(Number).join('/');
+  if(v==='23/5/2026'){$('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);}
+  else $('error').textContent='التاريخ مش صحيح، جربي تاني.';
+}
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+const box=$('box');
+document.querySelectorAll('.gallery button').forEach(b=>b.onclick=()=>{box.querySelector('img').src=b.querySelector('img').src;box.showModal();});
+box.onclick=()=>box.close();
 </script></body></html>
