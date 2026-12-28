@@ -29,7 +29,7 @@ footer{text-align:center;color:#d6a9b5;padding:32px;border-top:1px solid #7a3049
 </style></head><body><div class="wrap">
 <section id="gate" class="hero"><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
 <div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
-<p><button onclick="unlock()">Open your surprise ♡</button></p><small id="error" class="error"></small></div></section>
+<p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site"></main></div>
 <dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
@@ -58,7 +58,7 @@ async function unlock(){
   try{
     if(!file)file=await early;
     const out=await dec(file,pass);waiting=false;
-    $('site').innerHTML=new TextDecoder().decode(out);open_();song(pass);
+    $('site').innerHTML=new TextDecoder().decode(out);open_();nySong(pass);song(pass);
   }catch(e){
     waiting=false;if(!file){early=fetchData();early.catch(()=>{});}
     $('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';
@@ -70,10 +70,41 @@ async function song(pass){
   try{
     const out=await dec(await load('song.enc',p=>note.textContent='الأغنية بتتحمل… '+p+'%'),pass);
     $('song').src=URL.createObjectURL(new Blob([out],{type:'audio/mpeg'}));
-    note.textContent='';$('song').play().catch(()=>{note.textContent='دوسي play عشان تسمعي أغنيتنا ♡';});
+    note.textContent='';
+  }catch(e){note.textContent='الأغنية متحملتش، اعملي refresh وجربي تاني.';}
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function sky(){
+  const c=document.createElement('canvas'),x=c.getContext('2d');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8';document.body.appendChild(c);
+  let w,h,last=0,until=0,sparks=[];const size=()=>{w=c.width=innerWidth;h=c.height=innerHeight;};size();addEventListener('resize',size);
+  const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.5,v:.0005+Math.random()*.0012,p:Math.random()*6}));
+  const draw=t=>{x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.8)';
+    for(const f of flakes){f.y=(f.y+f.v)%1;x.beginPath();x.arc(f.x*w+Math.sin(t/900+f.p)*14,f.y*h,f.r,0,7);x.fill();}
+    if(t<until&&t-last>450){last=t;const px=w*(.15+Math.random()*.7),py=h*(.12+Math.random()*.4),col=['#ffd27a','#ff8fb1','#9ee6ff','#fff3ee','#ff6b6b'][Math.random()*5|0];
+      for(let i=0;i<70;i++){const q=Math.random()*6.283,v=1+Math.random()*4;sparks.push({x:px,y:py,dx:Math.cos(q)*v,dy:Math.sin(q)*v,l:1,col});}}
+    for(const p of sparks){p.x+=p.dx;p.y+=p.dy;p.dy+=.04;p.dx*=.985;p.l-=.014;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill();}
+    x.globalAlpha=1;sparks=sparks.filter(p=>p.l>0);requestAnimationFrame(draw);};
+  requestAnimationFrame(draw);
+  return ms=>{until=performance.now()+ms;};
+}
+function newYear(){
+  const fire=calm?()=>{}:sky();const end=new Date(2027,0,1).getTime();let timer;
+  const tick=()=>{const d=Math.ceil((end-Date.now())/1000);
+    if(d<=0){clearInterval(timer);$('nyWait').hidden=true;$('nyLock').hidden=true;$('nyMsg').hidden=false;fire(30000);hearts(60);return;}
+    $('nyTime').textContent=[Math.floor(d/86400),Math.floor(d/3600)%24,Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0')).join(' : ');};
+  timer=setInterval(tick,1000);tick();
+  const a=$('nySong'),b=$('song');a.onplay=()=>b.pause();b.onplay=()=>a.pause();
+}
+async function nySong(pass){
+  const note=$('nyNote');note.textContent='أغنية السنة الجديدة بتتحمل… 🎶';
+  try{
+    const out=await dec(await load('ny.enc',p=>note.textContent='أغنية السنة الجديدة بتتحمل… '+p+'%'),pass);
+    $('nySong').src=URL.createObjectURL(new Blob([out],{type:'audio/mpeg'}));
+    note.textContent='';$('nySong').play().catch(()=>{note.textContent='دوسي play عشان تسمعي الأغنية ♡';});
   }catch(e){note.textContent='الأغنية متحملتش، اعملي refresh وجربي تاني.';}
 }
 function open_(){
+  newYear();
   $('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);hearts(30);
   const t=new Date();$('days').textContent=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(2026,4,23))/864e5));
   $('gift').onclick=()=>{$('secret').classList.add('open');hearts(45);};
