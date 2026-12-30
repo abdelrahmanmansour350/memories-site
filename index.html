@@ -2,32 +2,52 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#450c22"><title>Salsabil’s Little World</title>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0d1b3d"><title>Salsabil’s Little World</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth;background:#2e0717}body{margin:0;min-height:100vh;background:linear-gradient(165deg,#5a0f2c,#450c22 45%,#2e0717);color:#fff3ee;font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:1.1rem;line-height:2.1;overflow-x:hidden}
-.wrap{max-width:860px;margin:auto;padding:0 24px}.hero{text-align:center;padding:80px 0 48px}
-h1,h2{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;font-style:italic;text-align:center;line-height:1.25}
-h1{font-size:clamp(2.6rem,11vw,5rem);margin:0 0 16px;color:#fff3ee}h2{font-size:clamp(1.8rem,7vw,2.8rem);margin:0 0 28px;color:#f3c6ae}
-.sub{color:#e6c3cc;margin:0}.center{text-align:center}
-.card{padding:64px 0;border-top:1px solid #7a3049}
-.cover{display:block;width:100%;height:auto;padding:10px;border:1px solid #c98f7e}
-input{font-family:inherit;padding:14px;border:0;border-bottom:1px solid #e8b9a0;width:min(100%,280px);font-size:1.1rem;text-align:center;background:transparent;color:#fff3ee}
-button,.song{font-family:inherit;display:inline-block;background:#e8b9a0;color:#450c22;border:0;padding:13px 34px;text-decoration:none;font-size:1.05rem;font-weight:700;cursor:pointer}
-#site{display:none}#site.open{display:block;animation:in 1.2s ease}@keyframes in{from{opacity:0;transform:translateY(24px)}}
-.error{display:block;min-height:1.6em;color:#f08aa8}.date{text-align:center;font-family:"Bodoni Moda",Georgia,serif;font-size:2.4rem;color:#ffa9c2;margin:0 0 20px}
-.count{display:block;font-family:"Bodoni Moda",Georgia,serif;font-size:clamp(4rem,22vw,8rem);line-height:1.1;color:#f3c6ae}
-.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px}.gallery button{padding:0;background:none;aspect-ratio:3/4;overflow:hidden}.gallery button:first-child{grid-column:1/-1;aspect-ratio:4/3}
-.gallery img{display:block;width:100%;height:100%;object-fit:cover}
-dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog::backdrop{background:#22040ff2}dialog img{display:block;max-width:94vw;max-height:88vh}
-.promise{text-align:center;padding:14px 0;border-bottom:1px solid #7a3049}.promise:last-child{border:0}
-#secret{display:none;margin-top:32px;padding:32px 20px;border:1px solid #c98f7e;font-size:1.3rem}#secret.open{display:block;animation:in 1s ease}
-.heart{position:fixed;bottom:-30px;color:#ffa9c2;pointer-events:none;animation:up linear forwards;z-index:9}@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
-footer{text-align:center;color:#d6a9b5;padding:32px;border-top:1px solid #7a3049}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.heart{display:none}}
-.gallery{display:block}figure{margin:0 auto 56px;max-width:520px}figure:last-child{margin-bottom:0}.gallery figure button,.gallery figure button:first-child{display:block;width:100%;aspect-ratio:auto;padding:10px;border:1px solid #c98f7e;background:none}.gallery img{height:auto}figcaption{text-align:center;font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:1.6rem;color:#f3c6ae;margin-top:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;background:#3a0715}
+body{margin:0;min-height:100vh;color:#4a1524;font-family:Tajawal,Tahoma,Arial,sans-serif;font-size:1.1rem;line-height:2;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-40%;z-index:-1;background:radial-gradient(circle at 30% 30%,#d6336c,transparent 40%),radial-gradient(circle at 70% 65%,#8e1045,transparent 45%),radial-gradient(circle at 60% 20%,#ff7a8a88,transparent 35%),#3a0715;animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(8%,6%) rotate(12deg)}}
+.wrap{max-width:720px;margin:auto;padding:0 18px}.hero{text-align:center;padding:48px 0 16px}
+h1,h2{font-family:"Dancing Script","Segoe Script",cursive;font-weight:700;text-align:center;line-height:1.25}
+h1{font-size:clamp(2.8rem,13vw,5rem);margin:0 0 10px;color:#fff;text-shadow:0 6px 30px #0006}h2{font-size:clamp(2.1rem,9vw,3rem);margin:0 0 18px;color:#c2183f}
+.hero .sub{color:#ffe3ea}.sub{color:#8d5563;margin:0}.center{text-align:center}
+.card{background:#fff8f0;border-radius:30px;padding:34px 22px;margin:44px 0;box-shadow:0 24px 60px #0005;position:relative}
+.card::before{content:"♥";position:absolute;top:-24px;left:50%;margin-left:-24px;width:48px;height:48px;border-radius:50%;background:#c2183f;color:#fff;display:grid;place-items:center;font-size:1.3rem;animation:beat 1.4s infinite}
+@keyframes beat{0%,40%,100%{transform:scale(1)}15%,28%{transform:scale(1.18)}}
+.reveal{opacity:0;transform:translateY(60px) scale(.94);transition:opacity .8s,transform .8s cubic-bezier(.2,1.3,.4,1)}.reveal.in{opacity:1;transform:none}
+figure{margin:30px auto;max-width:440px;background:#fff;padding:12px 12px 8px;box-shadow:0 18px 40px #0004;rotate:-3deg;position:relative;color:#4a1524}
+figure:nth-of-type(even){rotate:3deg}figure::after{content:"";position:absolute;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:#f4b6c2cc;rotate:-4deg}
+figure img,.cover{display:block;width:100%;height:auto}figure button,figure button:hover{display:block;width:100%;padding:0;border:0;background:none;box-shadow:none}
+figcaption{text-align:center;font-family:"Dancing Script","Segoe Script",cursive;font-size:1.8rem;color:#c2183f;padding-top:8px}
+#site figure{animation:swing 5s ease-in-out infinite alternate}@keyframes swing{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+#gate .card{text-align:center}.beat{font-size:6rem;line-height:1.2;color:#ff5c7a;animation:beat 1.2s infinite;filter:drop-shadow(0 0 24px #ff5c7a)}
+input{font-family:inherit;padding:14px;border:2px solid #e6a4b4;border-radius:40px;width:min(100%,290px);font-size:1.1rem;text-align:center;background:#fff;color:#4a1524}
+button{font-family:inherit;display:inline-block;background:linear-gradient(135deg,#e63964,#a30f37);color:#fff;border:0;border-radius:40px;padding:12px 32px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 10px 24px #a30f3766;transition:transform .2s}button:active{transform:scale(.93)}
+audio{border-radius:40px}#site{display:none}#site.open{display:block}
+.error{display:block;min-height:1.6em;color:#c2183f}.date{text-align:center;font-size:2.2rem;font-weight:700;color:#c2183f;margin:0 0 16px}
+.count{display:block;font-size:clamp(4.5rem,24vw,8rem);font-weight:700;line-height:1.2;color:#c2183f;animation:beat 1.8s infinite}
+.gallery{display:block}.promise{text-align:center;margin:12px 0;padding:12px;border-radius:18px;background:#ffe4ea}
+#secret{display:none;margin-top:26px;padding:24px;border-radius:20px;background:#ffe4ea;font-size:1.3rem}#secret.open{display:block;animation:pop .7s}
+@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-6deg)}}
+#jarBox{word-break:break-all;width:130px;height:150px;margin:20px auto;border:4px solid #e6a4b4;border-radius:24px 24px 40px 40px;position:relative;background:#fff;font-size:1.5rem;line-height:1.3;color:#e63964;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:8px}
+#jarBox::before{content:"";position:absolute;top:-22px;left:22px;right:22px;height:20px;border-radius:8px;background:#c2183f}
+#jarBox.shake{animation:shake .6s}@keyframes shake{20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-6deg}80%{rotate:3deg}}
+#jarText{min-height:4em;margin:20px 0 0;font-size:1.4rem;color:#c2183f;font-weight:700}#jarText.pop{animation:pop .6s}
+#env{position:fixed;inset:0;z-index:20;background:#3a0715f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;color:#fff;transition:opacity .9s .7s}
+#env button{all:unset;cursor:pointer;width:270px;height:180px;position:relative;background:#f7c9d2;border-radius:12px;animation:float 2.4s ease-in-out infinite;perspective:600px}
+#env button:focus-visible{outline:3px solid #fff;outline-offset:8px}
+#env i{position:absolute;inset:0;background:#e89aab;clip-path:polygon(0 0,100% 0,50% 58%);transform-origin:top;transition:transform .7s}
+#env b{position:absolute;left:50%;top:52%;translate:-50% -50%;font-size:3.4rem;color:#c2183f;animation:beat 1.2s infinite}
+#env.go{opacity:0;pointer-events:none}#env.go i{transform:rotateX(180deg)}#env.go b{opacity:0;transition:opacity .2s}
+@keyframes float{50%{translate:0 -14px}}
+dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog::backdrop{background:#22030cee}dialog img{display:block;max-width:94vw;max-height:88vh}
+.heart{position:fixed;bottom:-30px;color:#ff8fa8;pointer-events:none;animation:up linear forwards;z-index:21}@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+footer{text-align:center;color:#ffe3ea;padding:32px}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.heart{display:none}}
 </style></head><body><div class="wrap">
-<section id="gate" class="hero"><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
+<section id="gate" class="hero"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
 <div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
 <p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site"></main></div>
@@ -52,8 +72,18 @@ let pct=0,waiting=false;
 const status=()=>{if(waiting)$('error').textContent='لحظة… مفاجأتك بتتفتح 💗 '+(pct?pct+'%':'');};
 const fetchData=()=>load('data.enc',p=>{pct=p;status();});
 let early=fetchData();early.catch(()=>{});
+const OPEN=Date.parse('2027-01-01T00:00:00+02:00'),locked=()=>location.hash!=='#abdo'&&Date.now()<OPEN;
+(function(){
+  if(!locked())return;
+  const card=$('pass').closest('.card'),w=document.createElement('div');w.className='card center';
+  w.innerHTML='<h2 dir="ltr">Not Yet 🔒</h2><p>مفاجأتك هتتفتح الساعة 12 بالليل ليلة رأس السنة 🤍</p><span class="count" id="lockT" dir="ltr" style="font-size:2.6rem"></span>';
+  card.style.display='none';card.after(w);
+  const tick=()=>{if(!locked()){w.remove();card.style.display='';clearInterval(id);return;}
+    const d=Math.ceil((OPEN-Date.now())/1000);$('lockT').textContent=[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0')).join(' : ');};
+  const id=setInterval(tick,1000);tick();
+})();
 async function unlock(){
-  if(busy)return;busy=true;waiting=true;status();
+  if(busy||locked())return;busy=true;waiting=true;status();
   const pass=$('pass').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\s/g,'').split(/[\/\-.]/).map(Number).join('/');
   try{
     if(!file)file=await early;
@@ -90,7 +120,7 @@ function sky(){
 function newYear(){
   const fire=calm?()=>{}:sky();const end=new Date(2027,0,1).getTime();let timer;
   const tick=()=>{const d=Math.ceil((end-Date.now())/1000);
-    if(d<=0){clearInterval(timer);$('nyWait').hidden=true;$('nyLock').hidden=true;$('nyMsg').hidden=false;fire(30000);hearts(60);return;}
+    if(d<=0){clearInterval(timer);$('nyWait').hidden=true;$('nyLock').hidden=true;type($('nyMsg'));fire(30000);hearts(60);return;}
     $('nyTime').textContent=[Math.floor(d/86400),Math.floor(d/3600)%24,Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0')).join(' : ');};
   timer=setInterval(tick,1000);tick();
   const a=$('nySong'),b=$('song');a.onplay=()=>b.pause();b.onplay=()=>a.pause();
@@ -103,7 +133,23 @@ async function nySong(pass){
     note.textContent='';$('nySong').play().catch(()=>{note.textContent='دوسي play عشان تسمعي الأغنية ♡';});
   }catch(e){note.textContent='الأغنية متحملتش، اعملي refresh وجربي تاني.';}
 }
+function jar(){
+  const all=['عشان معاكي بحس بالأمان','عشان بتخليني إنسان أهدى وأسعد','عشان إنتِ الحبيبة والصديقة','عشان غيّرتي نظرتي لكل حاجة','عشان وجودك بيطمني','عشان كل حاجة معاكي ليها طعم ولون','عشان إنتِ أجمل نصيب','عشان إنتِ نصي التاني اللي كملته','عشان ضحكتك بتفرق في يومي','عشان إنتِ هدية وعوض من ربنا','عشان مفيش زيك في الكون كله','عشان إنتِ… إنتِ'];
+  let left=[];
+  $('jarBtn').onclick=()=>{if(!left.length)left=all.slice().sort(()=>Math.random()-.5);const t=$('jarText'),b=$('jarBox');t.textContent=left.pop()+' ❤️';for(const[el,c]of[[t,'pop'],[b,'shake']]){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}$('jarCount').textContent=(all.length-left.length)+' من '+all.length;hearts(8);};
+}
+function story(){
+  const e=document.createElement('div');e.id='env';e.innerHTML='<h1>For You</h1><button type="button" aria-label="افتحي الظرف"><i></i><b>♥</b></button><p>دوسي على الظرف يا سلسبيل 💌</p>';document.body.appendChild(e);
+  e.querySelector('button').onclick=()=>{e.classList.add('go');hearts(50);const a=$('nySong');if(a.src)a.play().catch(()=>{});setTimeout(()=>e.remove(),1800);};
+  if(!calm&&window.IntersectionObserver){const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.08});
+    document.querySelectorAll('#site .card').forEach(x=>{x.classList.add('reveal');io.observe(x);});}
+}
+function type(el){
+  const t=Array.from(el.textContent);el.hidden=false;if(calm)return;el.textContent='';let i=0;
+  const id=setInterval(()=>{el.textContent+=t[i++];if(i>=t.length)clearInterval(id);},70);
+}
 function open_(){
+  jar();story();
   newYear();
   $('gate').style.display='none';$('site').classList.add('open');scrollTo(0,0);hearts(30);
   const t=new Date();$('days').textContent=Math.max(0,Math.round((Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())-Date.UTC(2026,4,23))/864e5));
