@@ -48,8 +48,8 @@ footer{text-align:center;color:#ffe3ea;padding:32px}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.heart{display:none}}
 </style></head><body><div class="wrap">
 <section id="gate" class="hero"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
-<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
-<p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
+<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p> our special date</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="Day/Month/Year" autocomplete="off">
+<p><button onclick="unlock()">Open your surprise ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site"></main></div>
 <dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
@@ -91,7 +91,7 @@ async function unlock(){
     $('site').innerHTML=new TextDecoder().decode(out);open_();nySong(pass);song(pass);
   }catch(e){
     waiting=false;if(!file){early=fetchData();early.catch(()=>{});}
-    $('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';
+    $('error').textContent=e.name==='OperationError'?'جربي تاني يا غبيه.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';
   }
   busy=false;
 }
