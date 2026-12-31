@@ -47,9 +47,9 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog:
 footer{text-align:center;color:#ffe3ea;padding:32px}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.heart{display:none}}
 </style></head><body><div class="wrap">
-<section id="gate" class="hero"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">A small place where we gathered memories and words from the heart.</p>
-<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>our unique history</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="Day/Month/Year" autocomplete="off">
-<p><button onclick="unlock()">Open your surprise ♡</button></p><small id="error" class="error"></small></div></section>
+<section id="gate" class="hero"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
+<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
+<p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site"></main></div>
 <dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
@@ -76,7 +76,7 @@ const OPEN=Date.parse('2027-01-01T00:00:00+02:00'),locked=()=>location.hash!=='#
 (function(){
   if(!locked())return;
   const card=$('pass').closest('.card'),w=document.createElement('div');w.className='card center';
-  w.innerHTML='<h2 dir="ltr">Not Yet 🔒</h2><p>Your surprise will be revealed at midnight on New Year's Eve.🤍</p><span class="count" id="lockT" dir="ltr" style="font-size:2.6rem"></span>';
+  w.innerHTML='<h2 dir="ltr">Not Yet 🔒</h2><p>مفاجأتك هتتفتح الساعة 12 بالليل ليلة رأس السنة 🤍</p><span class="count" id="lockT" dir="ltr" style="font-size:2.6rem"></span>';
   card.style.display='none';card.after(w);
   const tick=()=>{if(!locked()){w.remove();card.style.display='';clearInterval(id);return;}
     const d=Math.ceil((OPEN-Date.now())/1000);$('lockT').textContent=[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0')).join(' : ');};
