@@ -46,10 +46,15 @@ dialog{border:0;padding:0;background:none;max-width:94vw;max-height:92vh}dialog:
 .heart{position:fixed;bottom:-30px;color:#ff8fa8;pointer-events:none;animation:up linear forwards;z-index:21}@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
 footer{text-align:center;color:#ffe3ea;padding:32px}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.heart{display:none}}
+#gold{margin-top:22px;background:linear-gradient(110deg,#b8862f,#ffe9a6,#c9973c,#fff2c4,#b8862f);background-size:300% 100%;color:#4a1524;animation:shine 3s linear infinite}@keyframes shine{to{background-position:300% 0}}
+#goldCard{margin-top:24px;padding:30px 16px;border-radius:26px;border:4px double #c9973c;background:linear-gradient(160deg,#fffaf0,#ffe9a6);box-shadow:0 0 45px #ffd76a;animation:pop .9s}#goldCard[hidden]{display:none}
+#goldCard span{display:block;font-size:4.5rem;font-weight:700;line-height:1.1;color:#b8862f;animation:beat 1.4s infinite}
+#goldCard strong{display:block;font-family:"Dancing Script",cursive;font-size:3rem;color:#c2183f;line-height:1.4}#goldCard em{display:block;color:#4a1524}
+#goldCard{position:relative}.gh{position:absolute;font-style:normal;color:#e63964;animation:beat 1.4s infinite}#goldCard span{margin-top:18px}
 </style></head><body><div class="wrap">
-<section id="gate" class="hero"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">مكان صغير جمعنا فيه ذكريات وكلام من القلب.</p>
-<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>اكتبي تاريخنا المميز</p><input id="pass" aria-label="كلمة السر" inputmode="text" type="password" placeholder="يوم/شهر/سنة" autocomplete="off">
-<p><button onclick="unlock()">افتحي مفاجأتك ♡</button></p><small id="error" class="error"></small></div></section>
+<section id="gate" class="hero" dir="ltr"><div class="beat" aria-hidden="true">♥</div><h1 dir="ltr">Salsabil’s Little World 💗</h1><p class="sub">A little place filled with our memories and words from the heart.</p>
+<div class="card center"><h2 dir="ltr">A Surprise for You 🎁</h2><p>Enter our special date</p><input id="pass" aria-label="Password" inputmode="text" type="password" placeholder="Day / Month / Year" autocomplete="off">
+<p><button onclick="unlock()">Open Your Surprise ♡</button></p><small id="error" class="error"></small></div></section>
 <main id="site"></main></div>
 <dialog id="box"><img alt="ذكرى من ذكرياتنا"></dialog>
 <script>
@@ -69,14 +74,14 @@ async function dec(buf,pass){
   return crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(16,28)},key,buf.slice(28));
 }
 let pct=0,waiting=false;
-const status=()=>{if(waiting)$('error').textContent='لحظة… مفاجأتك بتتفتح 💗 '+(pct?pct+'%':'');};
+const status=()=>{if(waiting)$('error').textContent='One moment… your surprise is opening 💗 '+(pct?pct+'%':'');};
 const fetchData=()=>load('data.enc',p=>{pct=p;status();});
 let early=fetchData();early.catch(()=>{});
 const OPEN=Date.parse('2027-01-01T00:00:00+02:00'),locked=()=>location.hash!=='#abdo'&&Date.now()<OPEN;
 (function(){
   if(!locked())return;
   const card=$('pass').closest('.card'),w=document.createElement('div');w.className='card center';
-  w.innerHTML='<h2 dir="ltr">Not Yet 🔒</h2><p>مفاجأتك هتتفتح الساعة 12 بالليل ليلة رأس السنة 🤍</p><span class="count" id="lockT" dir="ltr" style="font-size:2.6rem"></span>';
+  w.innerHTML='<h2 dir="ltr">Not Yet 🔒</h2><p>Your surprise opens at midnight on New Year’s Eve 🤍</p><span class="count" id="lockT" dir="ltr" style="font-size:2.6rem"></span>';
   card.style.display='none';card.after(w);
   const tick=()=>{if(!locked()){w.remove();card.style.display='';clearInterval(id);return;}
     const d=Math.ceil((OPEN-Date.now())/1000);$('lockT').textContent=[Math.floor(d/3600),Math.floor(d/60)%60,d%60].map(n=>String(n).padStart(2,'0')).join(' : ');};
@@ -91,7 +96,7 @@ async function unlock(){
     $('site').innerHTML=new TextDecoder().decode(out);open_();nySong(pass);song(pass);
   }catch(e){
     waiting=false;if(!file){early=fetchData();early.catch(()=>{});}
-    $('error').textContent=e.name==='OperationError'?'التاريخ مش صحيح، جربي تاني.':'حصلت مشكلة في التحميل، اتأكدي من النت وجربي تاني.';
+    $('error').textContent=e.name==='OperationError'?'That’s not our date, try again.':'Something went wrong. Check your connection and try again.';
   }
   busy=false;
 }
@@ -134,12 +139,15 @@ async function nySong(pass){
   }catch(e){note.textContent='الأغنية متحملتش، اعملي refresh وجربي تاني.';}
 }
 function jar(){
-  const all=['عشان معاكي بحس بالأمان','عشان بتخليني إنسان أهدى وأسعد','عشان إنتِ الحبيبة والصديقة','عشان غيّرتي نظرتي لكل حاجة','عشان وجودك بيطمني','عشان كل حاجة معاكي ليها طعم ولون','عشان إنتِ أجمل نصيب','عشان إنتِ نصي التاني اللي كملته','عشان ضحكتك بتفرق في يومي','عشان إنتِ هدية وعوض من ربنا','عشان مفيش زيك في الكون كله','عشان إنتِ… إنتِ'];
-  let left=[];
-  $('jarBtn').onclick=()=>{if(!left.length)left=all.slice().sort(()=>Math.random()-.5);const t=$('jarText'),b=$('jarBox');t.textContent=left.pop()+' ❤️';for(const[el,c]of[[t,'pop'],[b,'shake']]){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}$('jarCount').textContent=(all.length-left.length)+' من '+all.length;hearts(8);};
+  const all=["smile", "laugh", "eyes", "personality", "comfort", "voice", "beauty", "jokes", "hair", "confidence", "energy", "creativity", "honesty", "intelligence", "worthiness", "support", "style", "words", "advice", "kindness", "jealousy", "courage", "time", "patience", "stories", "ideas", "strength", "excitement", "craziness", "silliness", "forgiveness", "talent", "understanding", "attitude", "compliments", "questions", "bravery", "height", "randomness", "awkwardness", "greetings", "grace", "humbleness", "effort", "sorrow", "perspective", "reassurance", "skill", "trust", "loyalty", "faith", "help", "nicknames", "respectfulness", "goals", "hopes", "interest", "empathy", "success", "accountability", "playfulness", "responses", "sarcasm", "activeness", "memory", "joy", "care", "gratefulness", "existence", "concern", "eyelashes", "excellence", "beliefs", "emotions", "name", "genuineness", "cleanliness", "vibe", "photogenic smile", "“flaws”", "dedication", "eyebrows", "openness", "maturity", "boldness", "affection", "promises", "sense of humor", "actions", "uniqueness", "childlike heart", "soul", "teasing", "coolness", "gaming skills", "noises", "nose", "colors", "reliability"];
+  let left=[],n=0;
+  $('gold').onclick=()=>{$('goldCard').hidden=false;$('gold').setAttribute('aria-expanded','true');hearts(60);setTimeout(()=>hearts(40),2500);$('goldCard').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});};
+  $('jarBtn').onclick=()=>{if(!left.length){left=all.map((w,i)=>(i+1)+'. your '+w).sort(()=>Math.random()-.5);n=0;}
+    const w=left.pop(),t=$('jarText'),b=$('jarBox');n++;t.dir='ltr';t.textContent=w+' ❤️';$('jarCount').dir='ltr';$('jarCount').textContent=n+' of 100';
+    for(const[el,c]of[[t,'pop'],[b,'shake']]){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}hearts(8);};
 }
 function story(){
-  const e=document.createElement('div');e.id='env';e.innerHTML='<h1>For You</h1><button type="button" aria-label="افتحي الظرف"><i></i><b>♥</b></button><p>دوسي على الظرف يا سلسبيل 💌</p>';document.body.appendChild(e);
+  const e=document.createElement('div');e.id='env';e.innerHTML='<h1>For You</h1><button type="button" aria-label="Open the envelope"><i></i><b>♥</b></button><p>Tap the envelope, Salsabil 💌</p>';document.body.appendChild(e);
   e.querySelector('button').onclick=()=>{e.classList.add('go');hearts(50);const a=$('nySong');if(a.src)a.play().catch(()=>{});setTimeout(()=>e.remove(),1800);};
   if(!calm&&window.IntersectionObserver){const io=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.08});
     document.querySelectorAll('#site .card').forEach(x=>{x.classList.add('reveal');io.observe(x);});}
